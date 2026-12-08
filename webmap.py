@@ -16,6 +16,7 @@ for name, path, color, kind in LAYERS:
                  "fc": json.loads(gdf.to_json())})
 
 html = open("template.html", encoding="utf-8").read()
-open("map.html", "w", encoding="utf-8").write(
-    html.replace("__DATA__", json.dumps(data)))
-print("Saved map.html")
+out = html.replace("__DATA__", json.dumps(data))
+for target in ("map.html", "index.html"):
+    open(target, "w", encoding="utf-8").write(out)
+print("Saved map.html and index.html")
